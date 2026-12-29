@@ -1,0 +1,17 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Budget.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.echelon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.sift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.eqtest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.clp_parametric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.clp_theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+n=0: free subsets=2, maximum=1, both pivot checks passed
+n=1: free subsets=11, maximum=2, both pivot checks passed
+n=2: free subsets=1565, maximum=6, both pivot checks passed
+exit=0

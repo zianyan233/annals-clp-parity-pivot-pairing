@@ -1,0 +1,308 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Two determinant transversals for progression-free sets modulo four},pdfauthor={Yuanhongde Wang}}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-.55in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\wt}[1]{\lvert #1\rvert}
+\title{Two determinant transversals for\protect\\ progression-free sets modulo four}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give another proof of the Croot--Lev--Pach bound on three-term
+progression-free sets in $(\Z/4\Z)^n$. We assign a different monomial
+to each occupied parity class and pair the monomials of a basis
+inside each class. The three degrees in every pair, including the
+degree assigned to its class, sum to at most $n$. Two nonzero
+determinant terms make these assignments simultaneously. Summing
+geometric weights gives the known entropy exponent directly in the
+original dimension. We also give an ordered version of the certificate
+and a finite coefficient bound. The original theorem, including the
+maximum in its exponent, is verified in Lean.
+\end{abstract}
+
+\section{The theorem and the certificate}
+Write $G_n=(\Z/4\Z)^n$. Following Croot, Lev and Pach
+\cite[pp.~331--332]{clp}, call $A\subseteq G_n$ progression-free if
+there are no pairwise distinct $a,b,c\in A$ with $a+b=2c$.
+Equivalently, every such equation in $A$ has $a=b$: equality of
+either endpoint with $c$ forces the other equality by cancellation.
+We do \emph{not} require that $a=b$ imply $a=c$ in this equation.
+
+\begin{theorem}[Croot--Lev--Pach, Theorem 1]\label{th:clp}
+For every integer $n\geq 1$ and every progression-free $A\subseteq G_n$,
+\[
+ |A|\leq 4^{\gamma n},\qquad
+ \gamma=\max_{0<e<1/4}\frac{H(1/2-e)+H(2e)}2,
+ \qquad H(x)=-x\log_2 x-(1-x)\log_2(1-x).
+\]
+\end{theorem}
+
+Our target is this known theorem, not a determination of the
+optimal exponential growth rate. We retain the binary polynomial
+representation. What changes is how we use its support. Instead of
+choosing a cutoff and discarding all small classes, we obtain a
+separate constraint for each row in each class.
+
+Represent a group element uniquely as $b+2u$ with binary vectors
+$b,u$ lifted coordinatewise to $\{0,1\}^n$. Put
+\[
+ X_b=\{u\in\F^n:b+2u\in A\},\qquad B=\{b:X_b\ne\varnothing\}.
+\]
+Let $\PP$ be the power set of $[n]$. For $X\subseteq\F^n$ define
+the binary matrix
+\[
+ E_X(x,S)=x^S=\prod_{k\in S}x_k \qquad (x\in X,\ S\in\PP).
+\]
+Fix a total order on the columns, initially by increasing cardinality
+with arbitrary tie breaking. A pivot set is the family of columns
+where the rank of the initial segment increases. These columns are
+a basis of the column space.
+
+\begin{theorem}[Simultaneous pairing]\label{th:pair}
+For a progression-free $A$ there is a bijection $b\mapsto S_b$
+from $B$ to the pivot set of $E_B$. For each $b\in B$ there is an
+enumeration $(T_i)_{i\in X_b}$ of the pivots of $E_{X_b}$ and a
+permutation $\sigma$ of $X_b$, possibly depending on $b$, such that
+\begin{equation}\label{eq:pair}
+ |S_b|+|T_{\sigma(i)}|+|T_i|\le n\qquad(i\in X_b).
+\end{equation}
+The same $S_b$ works for every row of that class.
+\end{theorem}
+
+\section{Proof of the pairing theorem}
+The rows of $E_X$ are independent. Indeed, the polynomial
+$\prod_k(1+z_k+x_k)$ in $z$ represents the indicator of $x$
+on the binary cube, and is multilinear. Thus the columns span all
+functions on $X$. For any column order we may choose an invertible
+row operation matrix $R$ so that each row of $R E_X$ has a distinct
+first nonzero column. These first columns are exactly the pivots:
+on every initial segment the rows whose first entries have appeared
+are independent and the others are zero.
+
+For a row $r$ on $X$ write $[r,S]_X=\sum_{x\in X}r(x)x^S$.
+All operations up to and including the determinant choices below
+are over $\F$. A transversal of a square matrix $M$ here means
+a permutation $\pi$ for which $M_{\pi(i),i}\ne0$ for all $i$.
+Every invertible matrix has one by the determinant expansion.
+
+\paragraph{First transversal.}
+Take $R$ as above for $E_B$. Choose a transversal of $R$ itself,
+\emph{not} of the rectangular evaluation matrix. Assign row
+$r_b=R_{\pi(b),\cdot}$ to $b$ and let $S_b$ be its first nonzero
+moment. Thus $r_b(b)\ne0$, and the $S_b$ are distinct. This step
+lets the evaluation order, rather than the sizes of the classes,
+decide how much degree each class can use.
+
+\paragraph{Second transversal.}
+Fix $b$ and take the row operation matrix $U$ for $E_{X_b}$.
+Write $u_i$ for its rows and $T_i$ for their first nonzero moments.
+The matrix $UU^{\mathsf T}$ is invertible. Choose a transversal
+$\sigma$ of this matrix. Then
+\[
+ \sum_{x\in X_b}u_{\sigma(i)}(x)u_i(x)\ne0\qquad(i\in X_b).
+\]
+One cannot instead assume that every $u_i$ has nonzero self-pairing:
+a nonzero binary row of even weight has zero self-pairing.
+
+\paragraph{The support constraint.}
+For $c\in B$ and $x,y\in X_b$ consider
+\[
+ K_b(c,x,y)=\prod_{k=1}^n(1+b_k+c_k+x_k+y_k).
+\]
+It tests $c=b+x+y$ in $\F^n$, exactly the condition that
+$(b+2x)+(b+2y)=2(c+2z)$ in $G_n$ for any $z\in X_c$.
+Such a $z$ exists since $c\in B$. Progression-freeness forces
+$x=y$ and then $c=b$. Conversely these two equalities suffice.
+Consequently
+\begin{align*}
+ &\sum_{c\in B}\sum_{x,y\in X_b}
+ r_b(c)u_{\sigma(i)}(x)u_i(y)K_b(c,x,y)\\
+ &\hspace{35mm}=r_b(b)(UU^{\mathsf T})_{\sigma(i),i}\ne0 .
+\end{align*}
+In the expansion of $K_b$, each coordinate contributes at most
+one of $c_k,x_k,y_k$. Thus some pairwise disjoint $I,J,L\in\PP$
+satisfy
+\[
+ [r_b,I]_B\,[u_{\sigma(i)},J]_{X_b}\,[u_i,L]_{X_b}\ne0.
+\]
+Indeed, if each product vanished, so would the displayed sum.
+The three pivot columns occur no later than $I,J,L$, respectively.
+In a degree order this gives \eqref{eq:pair}, proving
+Theorem~\ref{th:pair}.
+
+\paragraph{What the order gives.}
+More generally, order the columns for $B$ and for the two copies of
+$X_b$ independently, with no degree condition. Use two invertible
+matrices $U,V$ for the copies and a transversal of $UV^{\mathsf T}$.
+The same argument gives three disjoint sets in the respective
+tails starting at the assigned pivots. This is a statement about
+tails, not disjointness of the pivots. For example, take $n=2$,
+$B=\{00,11\}$, $X_{00}=X_{11}=\{00,10\}$. The nonzero difference
+$10$ never connects two occupied parities, so this is admissible.
+With $\{1\}$ first among singletons, all three pivot families are
+$\{\varnothing,\{1\}\}$. In the class assigned $\{1\}$ some
+row necessarily uses that same singleton again.
+
+\section{Summing the certificate}
+For $0<t\le1$, put $m_b=|X_b|$. From \eqref{eq:pair} and the
+arithmetic--geometric mean inequality,
+\[
+ 2t^n\le t^{|S_b|}\big(t^{2|T_{\sigma(i)}|}+t^{2|T_i|}\big).
+\]
+Both lists run over the same distinct columns. Sum first over $i$,
+then over $b$ using the distinctness of the $S_b$. This gives
+\begin{align}
+ m_bt^n&\le t^{|S_b|}\sum_{i\in X_b}t^{2|T_i|}
+       \le t^{|S_b|}(1+t^2)^n,\notag\\
+ |A|&\le\left(\frac{(1+t)(1+t^2)}{t}\right)^n.\label{eq:bound}
+\end{align}
+There is no multiplicative loss to remove by passing to a power.
+
+\paragraph{The exact maximum.}
+For $0<p<1$ and $s>0$,
+\[
+ H(p)\le\log_2(1+s)-p\log_2 s,
+\]
+with equality at $p=s/(1+s)$. Indeed, put $q=s/(1+s)$ and
+apply $\ln z\le z-1$ to $q/p$ and $(1-q)/(1-p)$ with weights
+$p$ and $1-p$. Take $(p,s)=(1/2-e,t^2)$ and $(2e,t)$ and add.
+The right side becomes $\log_2((1+t)(1+t^2)/t)$.
+Choose the root $0<t<1$ of $2t^3+t^2=1$, which exists and is
+unique by continuity and strict increase. With $e=t/(2(1+t))$
+we have $0<e<1/4$, $2e=t/(1+t)$ and
+$1/2-e=t^2/(1+t^2)$. Both inequalities are equalities.
+Thus the base in \eqref{eq:bound} at this $t$ is exactly
+$4^\gamma$, proving Theorem~\ref{th:clp}.
+
+\begin{corollary}\label{cor:finite}
+For $n\ge1$,
+\[
+ |A|\le 2\sum_{j=0}^n [z^j](1+z+z^2+z^3)^n
+      = O\big(4^{\gamma n}/\sqrt n\big).
+\]
+\end{corollary}
+\begin{proof}
+In every pair at least one of the two degrees $d$ satisfies
+$|S_b|+2d\le n$. Each pivot occurs once on either side of the
+pairing, so $m_b$ is at most twice the number of such pivots.
+Counting all possible $(S,T)$ with $|S|+2|T|\le n$ proves the
+inequality by expanding $(1+z)^n(1+z^2)^n$.
+
+For the estimate fix the root $t$ above and write
+$P(z)=(1+z)(1+z^2)$. For independent binomials
+$D\sim\mathrm{Bin}(n,t/(1+t))$ and
+$E\sim\mathrm{Bin}(n,t^2/(1+t^2))$,
+\[
+ [z^j]P(z)^n=P(t)^n t^{-j}\Pr(D+2E=j).
+\]
+Conditioning on $E$ bounds the probability by the largest atom
+of $D$, which is $O(n^{-1/2})$: for fixed $0<p<1$ the ratio of
+consecutive binomial masses places a mode at $k=\lfloor(n+1)p\rfloor$,
+and Stirling's bounds there give
+$O(\sqrt{n/(k(n-k))})$ times
+$(np/k)^k(n(1-p)/(n-k))^{n-k}\le1$ by weighted AM--GM,
+for all sufficiently large $n$. Finally
+$\sum_{j=0}^n t^{n-j}\le1/(1-t)$, as required.
+\end{proof}
+
+\section{Comparison and checks}
+\paragraph{Earlier proofs.}
+Croot, Lev and Pach \cite[pp.~333--336]{clp} split the monomials
+of a two-variable matrix by a degree cutoff, use a polynomial
+vanishing off the doubled large classes to bound their number,
+and integrate the class counts. A Cartesian power removes the
+prefactor. Their later survey \cite{survey} also discusses the
+binary sections. Petrov \cite[p.~10]{petrov} explains the group
+ring perspective. In Petrov and Pohoata \cite[Section 4]{pp},
+regularization and powering reduce to equal-sized sections.
+A high-degree element supported on the doubled classes singles
+out a class with a nonzero coefficient. Vanishing products force
+two large spaces on that class to be orthogonal, a contradiction.
+Their Theorem 4.1 already gives the same optimized base.
+
+Here the equality test and the underlying degree restriction are
+shared. The first determinant selects a full system of distinct
+moments instead of one coefficient. The second selects nonzero
+pairings in every row, not two subspaces cut at one degree.
+The geometric sum uses both injections in the original dimension.
+A bound on the number of classes above a threshold does not by
+substitution identify pivots of specified evaluation matrices or
+supply a supported permutation of their transformed rows. Conversely,
+our proof needs neither regularization nor a vanishing-polynomial
+lemma for a chosen collection of large classes. We make no priority
+claim for the exponent, the coefficient estimate, or the method.
+Karam's collapsed tensor rank \cite[Definition 1.2]{karam}
+concerns four distinct terms, not the hypothesis used here.
+
+\paragraph{Verification boundary.}
+We use Lean 4.36.0 and Mathlib in \texttt{Key.lean}.
+In \texttt{Budget.echelon} the row operations maximize the sum
+of the costs of the first nonzero columns, with cost ordered by degree and then by a fixed index. A collision would allow addition
+of one row to the other, strictly improving this sum. The lemma
+\texttt{sift} extracts a nonzero moment and leaves only unused
+coordinates. Theorems \texttt{pack} and \texttt{budget} implement
+the two determinant choices and the summation.
+The parametric result
+\texttt{clp\_parametric} proves \eqref{eq:bound} for actual subsets
+of $(\Z/4\Z)^n$, testing three distinct points, and
+\texttt{clp\_theorem\_1} includes attainment of the entropy maximum
+and the bound, also for $n=0$. The independent-order observation
+and Corollary~\ref{cor:finite} are paper arguments.
+
+The public CslibFrontier module \cite{cs} already treats this
+distinct-triple predicate; its documented cube bound is
+$|A|^3\le27\cdot54^n$. We do not use that development.
+
+With the matching Mathlib search path set, \texttt{sh verify.sh}
+prints eleven axiom reports and runs a separate Python regression.
+It tests all subsets in dimensions zero through two, directly
+excluding forbidden triples, then checks the pairing in degree
+order and a second choice of three orders. There are respectively
+$2,11,1565$ admissible sets. The enumeration is not a proof step.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{clp}
+E. Croot, V. F. Lev and P. P. Pach.
+\href{https://doi.org/10.4007/annals.2017.185.1.7}{Progression-free sets in
+$\mathbb Z_4^n$ are exponentially small}.
+\emph{Annals of Mathematics} \textbf{185} (2017), 331--337.
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v185-n1-p07-p.pdf\#page=2}{Theorem 1}.
+\bibitem{survey}
+E. Croot, V. F. Lev and P. P. Pach.
+\href{https://math.haifa.ac.il/seva/Papers/CapsetSurvey.pdf}{Past and future of the capset problem}.
+\emph{Proceedings of the International Congress of Basic Science 2024}
+\textbf{1} (2025), 333--341.
+\bibitem{petrov}
+F. Petrov. Combinatorial results implied by many zero divisors in a group ring.
+\href{https://arxiv.org/abs/1606.03256v4}{arXiv:1606.03256v4}.
+\bibitem{pp}
+F. Petrov and C. Pohoata.
+\href{https://doi.org/10.1007/s11856-020-1977-0}{Improved bounds for
+progression-free sets in $C_8^n$}.
+\emph{Israel Journal of Mathematics} \textbf{236} (2020), 345--363.
+\href{https://arxiv.org/pdf/1805.05549\#page=6}{Preprint, Theorem 4.1}.
+\bibitem{karam}
+T. Karam. A rank on order-$4$ tensors and exponentially small density for
+subsets of $\mathbb Z_4^n$ without $4$-term progressions.
+\href{https://arxiv.org/abs/2612.27199}{arXiv:2612.27199}.
+\bibitem{cs}
+CslibFrontier.
+\href{https://www.cslib.io/cslib-frontier/CslibFrontier/Foundations/Combinatorics/Additive/EllenbergGijswijtCapSetAndNaslundSawin/CrootLevPach.html}{Croot--Lev--Pach exponential 3-AP-free bounds}, module documentation,
+\texttt{card\_zmodFour\_threeAPFree\_cube\_le}.
+\end{thebibliography}
+\end{document}
