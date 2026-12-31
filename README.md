@@ -1,5 +1,7 @@
 # Two determinant transversals for progression-free sets modulo four
 
+[Zenodo archive](https://doi.org/10.5281/zenodo.25834540)
+
 **Independent preprint · 2026-12-29** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 Another proof of the known [Croot–Lev–Pach Theorem 1, p. 332](https://annals.math.princeton.edu/wp-content/uploads/annals-v185-n1-p07-p.pdf#page=2). For every n ≥ 1 and every subset of (ℤ/4ℤ)ⁿ with no pairwise distinct a,b,c satisfying a+b=2c, the exact original entropy bound holds. Two determinant transversals assign distinct parity pivots and pair fibre pivots, without regularization or Cartesian powers. The ordered version and finite coefficient estimate are additional paper results. No claim of optimality or priority.
